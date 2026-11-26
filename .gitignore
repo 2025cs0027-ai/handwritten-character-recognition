@@ -1,0 +1,40 @@
+
+# Python cache
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# IDE
+.vscode/
+.idea/
+
+# Operating system
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Logs and temporary files
+*.log
+*.tmp
+*.bak
+
+# Secrets
+.env
+.env.*
+
+# TensorFlow checkpoints
+*.ckpt
+*.index
+*.data-*
+
+# Experimental sentence recognition project
+sentence_recognition/
+
+# Temporary test image
+test_character.png

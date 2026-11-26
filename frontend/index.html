@@ -1,0 +1,132 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Handwriting Recognition</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+</head>
+
+<body>
+<div class="desktop">
+
+    <div class="desktop-icon paint-icon" id="paintIcon">
+        <div class="icon-image">🎨</div>
+        <span>Paint</span>
+    </div>
+
+    <div class="desktop-icon recycle">
+        <div class="icon-image">🗑️</div>
+        <span>Recycle Bin</span>
+    </div>
+
+    <main class="window welcome-window" id="welcomeWindow">
+        <div class="title-bar">
+            <span>🖥 handwriting.exe</span>
+            <div class="window-controls">
+                <button>_</button>
+                <button>□</button>
+                <button>×</button>
+            </div>
+        </div>
+
+        <section class="welcome-content">
+            <p class="small-title">WELCOME TO</p>
+            <h1>HANDWRITING</h1>
+            <h1 class="blue">RECOGNITION</h1>
+            <p class="description">
+                A little AI that understands your handwriting.
+            </p>
+            <button class="retro-button" id="startButton">START</button>
+        </section>
+    </main>
+
+    <main class="window paint-window hidden" id="paintWindow">
+
+        <div class="title-bar">
+            <span>🎨 Microsoft Paint - AI Edition</span>
+            <div class="window-controls">
+                <button>_</button>
+                <button>□</button>
+                <button id="closeButton">×</button>
+            </div>
+        </div>
+
+        <div class="toolbar">
+            <label for="mode">Recognition:</label>
+            <select id="mode">
+                <option value="digit">Digit (0–9)</option>
+                <option value="character">Character (A–Z, a–z)</option>
+            </select>
+
+            <label for="upload">Upload:</label>
+            <input type="file" id="upload"
+                   accept="image/png,image/jpeg">
+        </div>
+
+        <div class="workspace">
+
+            <div class="paint-section">
+
+                <div class="paint-area">
+                    <div class="toolbox">
+                        <button id="pencil" title="Pencil">✏️</button>
+                        <button id="eraser" title="Eraser">🧽</button>
+                        <button id="clearButton" title="Clear">🗑️</button>
+                    </div>
+
+                    <div class="canvas-area">
+                        <canvas id="drawingCanvas"
+                                width="560"
+                                height="420"></canvas>
+                    </div>
+                </div>
+
+                <div class="paint-footer">
+                    <div class="color-palette-section">
+                        <span>Colors:</span>
+                        <div class="color-palette" id="colorPalette"></div>
+                </div>
+
+                <input type="hidden" id="brushColor" value="#000000">
+
+                    <label for="brushSize">Brush:</label>
+                    <input type="range" id="brushSize"
+                           min="2" max="25" value="6">
+
+                    <button class="retro-button"
+                            id="recognizeButton">
+                        RECOGNIZE
+                    </button>
+                </div>
+
+            </div>
+
+            <aside class="result-panel">
+                <div class="result-heading">AI RECOGNITION</div>
+
+                <div class="result-content">
+                    <div id="prediction">?</div>
+                    <p id="confidence">
+                        Your prediction will appear here.
+                    </p>
+                    <p id="errorMessage"></p>
+                </div>
+
+                <div class="processed-section">
+                    <p>PROCESSED IMAGE</p>
+                    <img id="processedPreview" alt="Processed handwriting">
+                </div>
+            </aside>
+
+        </div>
+    </main>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
